@@ -53,7 +53,9 @@ const Payement = ({ infoPayement }) => {
         let object = {
             "quitantaces": JSON.stringify(quittances).toString()
         }
-        let url = `https://webmerchant.poste.dz/payment/rest/register.do?amount=${total}&language=ar&orderNumber=${orderNumber}&password=Poste2022&returnUrl=${seccussUrl}&userName=OPGI35API`;
+        // SECURITY: merchant credentials must never be hard-coded or shipped to the browser.
+        // In production, register the payment from the backend and keep these secrets server-side.
+        let url = `https://webmerchant.poste.dz/payment/rest/register.do?amount=${total}&language=ar&orderNumber=${orderNumber}&password=${process.env.REACT_APP_POSTE_PASSWORD}&returnUrl=${seccussUrl}&userName=${process.env.REACT_APP_POSTE_USERNAME}`;
         let res = (await axios.get(url)).data;
         //you have test if there an url valid (form url ) and all the error
         window.location.href = res.formUrl;
